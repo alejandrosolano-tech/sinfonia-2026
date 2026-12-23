@@ -1,0 +1,39 @@
+@font-face{font-family:"Fraunces W";src:url(assets/fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Source Sans W";src:url(assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:block}
+:root{
+  --noche:#0b2536;--hondo:#175680;--azul:#2c7fa8;--claro:#6ca8c0;--niebla:#e6eff5;--tinta:#1a3a40;
+  --rojo:#c8372f;--oro:#f4c45e;--pino:#1d5644;--blanco:#fff;
+}
+*{box-sizing:border-box;margin:0}
+.lienzo{position:relative;overflow:hidden;container-type:size;background:var(--noche);color:#fff;
+  font-family:"Source Sans W",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+.escenas{position:absolute;inset:0;--u:min(1cqw,.5625cqh)}
+.escena{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:var(--fondo);color:var(--letra,#fff)}
+/* zona segura: arriba van las barras de historia, abajo la firma */
+.caja{position:absolute;left:calc(var(--u)*8);right:calc(var(--u)*8);top:calc(var(--u)*21);bottom:calc(var(--u)*17);display:flex;flex-direction:column}
+.t{font-family:"Fraunces W",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:640;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+.t1{font-size:calc(var(--u)*15.2);font-weight:800;line-height:.94;letter-spacing:-.035em}
+.t2{font-size:calc(var(--u)*9.2)}
+.t3{font-size:calc(var(--u)*7)}
+.p{font-size:calc(var(--u)*5.1);line-height:1.32;font-weight:450;text-wrap:pretty}
+.p b{font-weight:750}
+.n{font-family:"Fraunces W",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:850;letter-spacing:-.045em;line-height:.9;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.oro{color:var(--oro)}
+.empuja{margin-top:auto}
+.linea-m{display:block;overflow:clip;overflow-clip-margin:.12em}
+/* mascota */
+.mozart{position:relative;aspect-ratio:760/910;width:calc(var(--u)*var(--w,60))}
+.mozart>div{position:absolute;inset:0}
+.mozart .img{position:absolute;inset:0;background:url(assets/mozart.png) center/100% 100% no-repeat}
+.mozart .cuerpo{clip-path:polygon(45% 47.5%,100% 47%,100% 100%,0 100%,0 51.3%,35.6% 51.3%,35.6% 50.6%)}
+.mozart .cabeza{transform-origin:52% 46%}
+.mozart .cabeza .img{clip-path:polygon(0 0,100% 0,100% 47%,45% 47.5%,35.6% 50.6%,35.6% 51.3%,0 51.3%)}
+.mozart .parpado{position:absolute;width:18.4%;aspect-ratio:1;border-radius:50%;background:var(--luna,#fff);transform:scaleY(0);transform-origin:50% 0}
+.mozart .gorro{position:absolute;left:12%;top:-31%;width:70%;overflow:visible}
+/* pentagrama mensual */
+.penta{position:relative;width:100%}
+.penta svg{display:block;width:100%;overflow:visible}
+.firma{position:absolute;left:0;right:0;bottom:calc(var(--u)*7);text-align:center;font-size:calc(var(--u)*3.3);font-weight:600;opacity:.72;letter-spacing:.01em}
+.nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .06em .2em;margin:-.08em -.06em -.2em}
+.w>span{display:inline-block}
